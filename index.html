@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Houses For Sale — Test Page</title>
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --muted:#98a0b3;
+      --accent:#56b6f0;
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    html,body{height:100%}
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #071023 0%, #07111b 100%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:28px;
+      box-sizing:border-box;
+    }
+
+    .container{
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    header{
+      display:flex;
+      gap:16px;
+      align-items:center;
+      justify-content:space-between;
+      margin-bottom:20px;
+    }
+
+    .brand{
+      display:flex;
+      gap:12px;
+      align-items:center;
+    }
+    .logo{
+      width:56px;
+      height:56px;
+      border-radius:12px;
+      background: linear-gradient(135deg,#2bb9ff,#6bd36b);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:700;
+      color:#04202a;
+      box-shadow: 0 6px 18px rgba(11,26,40,0.6);
+    }
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted);font-size:13px}
+
+    .controls{
+      display:flex;
+      gap:10px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    input[type="search"]{
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,0.04);
+      padding:10px 12px;
+      border-radius:10px;
+      color:inherit;
+      outline:none;
+      min-width:200px;
+    }
+
+    .btn{
+      background:linear-gradient(180deg,var(--accent),#2d9fe6);
+      border:none;
+      padding:10px 14px;
+      border-radius:10px;
+      color:#04202a;
+      font-weight:600;
+      cursor:pointer;
+      box-shadow: 0 8px 20px rgba(6,20,31,0.6);
+    }
+    .btn.ghost{
+      background:transparent;
+      border:1px solid rgba(255,255,255,0.06);
+      color:var(--muted);
+      box-shadow:none;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3,1fr);
+      gap:18px;
+    }
+    @media (max-width:960px){ .grid{grid-template-columns:repeat(2,1fr);} }
+    @media (max-width:620px){ .grid{grid-template-columns:1fr;} }
+
+    .card{
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,0.03);
+      box-shadow: 0 10px 30px rgba(3,10,18,0.6);
+      display:flex;
+      flex-direction:column;
+      min-height:320px;
+    }
+
+    .card img{
+      width:100%;
+      height:160px;
+      object-fit:cover;
+      display:block;
+    }
+
+    .card-body{
+      padding:14px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+      flex:1;
+    }
+
+    .title-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-start;
+      gap:10px;
+    }
+    .title{
+      font-size:16px;
+      font-weight:700;
+      margin:0;
+    }
+    .price{
+      background:linear-gradient(180deg,#0b9bd6,#0578a8);
+      padding:6px 10px;
+      border-radius:8px;
+      color:#00171f;
+      font-weight:800;
+      font-size:14px;
+      white-space:nowrap;
+    }
+
+    .meta{
+      color:var(--muted);
+      font-size:13px;
+    }
+    .desc{
+      color:#cfe7ff;
+      font-size:14px;
+      line-height:1.35;
+      margin-top:6px;
+      flex:1;
+    }
+    .card-footer{
+      display:flex;
+      gap:8px;
+      align-items:center;
+      justify-content:space-between;
+      margin-top:8px;
+    }
+    .badge{
+      padding:6px 8px;
+      border-radius:8px;
+      background:rgba(255,255,255,0.02);
+      border:1px solid rgba(255,255,255,0.03);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .actions{
+      display:flex;
+      gap:8px;
+    }
+    .small{
+      padding:8px 10px;
+      border-radius:10px;
+      font-weight:600;
+      cursor:pointer;
+      border:1px solid rgba(255,255,255,0.04);
+      background:transparent;
+      color:var(--muted);
+    }
+
+    footer{
+      margin-top:20px;
+      color:var(--muted);
+      text-align:center;
+      font-size:13px;
+    }
+
+    /* subtle hover */
+    .card:hover{ transform: translateY(-6px); transition: transform .22s ease; }
+    .card{ transition: transform .18s ease; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">HS</div>
+        <div>
+          <h1>Test: Houses For Sale</h1>
+          <p class="lead">Single-page demo — randomized prices & shuffle</p>
+        </div>
+      </div>
+
+      <div class="controls" role="region" aria-label="controls">
+        <input id="search" type="search" placeholder="Search by city, beds, or tag..." aria-label="Search houses"/>
+        <button class="btn" id="shuffleBtn">Shuffle houses</button>
+        <button class="btn ghost" id="resetBtn">Reset</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="list" class="grid" aria-live="polite">
+        <!-- cards will be injected here -->
+      </section>
+    </main>
+
+    <footer>
+      <small>Demo data • Images from Unsplash (random queries) • Save this file and open locally</small>
+    </footer>
+  </div>
+
+  <script>
+    // Sample dataset of houses (no external data required)
+    const housesBase = [
+      {id:1,title:"Cozy Craftsman",city:"Austin, TX",beds:3,baths:2,area:1400,tag:"Newly Renovated",imgQuery:"craftsman house"},
+      {id:2,title:"Modern Townhome",city:"Denver, CO",beds:2,baths:1.5,area:980,tag:"Low HOA",imgQuery:"modern townhouse"},
+      {id:3,title:"Ranch Retreat",city:"Boone, NC",beds:4,baths:3,area:2400,tag:"Large Lot",imgQuery:"ranch house"},
+      {id:4,title:"Urban Loft",city:"Chicago, IL",beds:1,baths:1,area:750,tag:"City Views",imgQuery:"loft apartment"},
+      {id:5,title:"Beach Bungalow",city:"Gulf Shores, AL",beds:2,baths:2,area:950,tag:"Near Beach",imgQuery:"beach bungalow"},
+      {id:6,title:"Suburban Colonial",city:"Raleigh, NC",beds:5,baths:3,area:3200,tag:"Family Friendly",imgQuery:"colonial house"},
+      {id:7,title:"Tiny Cabin",city:"Flagstaff, AZ",beds:1,baths:1,area:420,tag:"Cozy & Cute",imgQuery:"tiny cabin"},
+      {id:8,title:"Victorian Gem",city:"Savannah, GA",beds:4,baths:2.5,area:2100,tag:"Historic",imgQuery:"victorian house"}
+    ];
+
+    // Utility: random integer between min and max inclusive
+    function randInt(min,max){ return Math.floor(Math.random()*(max-min+1))+min }
+
+    // Create randomized price based on area, beds, city factor
+    function makePrice(house){
+      // base price per sqft differs by city (simple factor)
+      const cityFactor = {
+        "Austin, TX": 230,
+        "Denver, CO": 210,
+        "Boone, NC": 140,
+        "Chicago, IL": 200,
+        "Gulf Shores, AL": 190,
+        "Raleigh, NC": 170,
+        "Flagstaff, AZ": 240,
+        "Savannah, GA": 160
+      }[house.city] || 150;
+
+      // random small variation
+      const base = Math.round(house.area * cityFactor * (1 + (Math.random()-0.3)*0.12));
+      // round to nearest 500
+      return Math.round(base/500)*500;
+    }
+
+    // Build image URL using source.unsplash.com (will return a random image for query)
+    function imageFor(query){
+      // Use width x height for consistent cropping. Unsplash random images might vary.
+      const w = 800, h = 500;
+      return `https://source.unsplash.com/${w}x${h}/?${encodeURIComponent(query)}`;
+    }
+
+    // Render a single card
+    function renderCard(house){
+      const price = makePrice(house);
+      return `
+        <article class="card" data-id="${house.id}" data-tags="${(house.tag+' '+house.city+' '+house.beds+'beds').toLowerCase()}">
+          <img loading="lazy" alt="${house.title} in ${house.city}" src="${imageFor(house.imgQuery)}">
+          <div class="card-body">
+            <div class="title-row">
+              <h2 class="title">${house.title}</h2>
+              <div class="price">$${price.toLocaleString()}</div>
+            </div>
+            <div class="meta">${house.city} • ${house.beds} bd • ${house.baths} ba • ${house.area} sqft</div>
+            <div class="desc">${house.tag} — Lorem ipsum dolor sit amet, consectetur adipisicing elit. Quick demo description for the listing.</div>
+            <div class="card-footer">
+              <div class="badge">${randInt(1,30)} days on market</div>
+              <div class="actions">
+                <button class="small" onclick="alert('Contact agent for ${house.title}')">Contact</button>
+                <button class="small" onclick="alert('Saved ${house.title} to favorites')">Save</button>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // Stateful current list
+    let current = [...housesBase];
+
+    const listEl = document.getElementById('list');
+    const searchInput = document.getElementById('search');
+    const shuffleBtn = document.getElementById('shuffleBtn');
+    const resetBtn = document.getElementById('resetBtn');
+
+    function renderList(arr){
+      listEl.innerHTML = arr.map(renderCard).join('');
+      // lazy images will load as the browser fetches them
+    }
+
+    // Simple shuffle
+    function shuffle(arr){
+      for(let i=arr.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [arr[i],arr[j]] = [arr[j],arr[i]];
+      }
+      return arr;
+    }
+
+    // Filter by search
+    function filterBy(q){
+      q = (q||'').trim().toLowerCase();
+      if(!q) return [...housesBase];
+      return housesBase.filter(h=>{
+        const hay = (h.title+' '+h.city+' '+h.tag+' '+h.beds+' '+h.baths).toLowerCase();
+        return hay.includes(q);
+      });
+    }
+
+    // Events
+    shuffleBtn.addEventListener('click', ()=>{
+      current = shuffle([...current]);
+      renderList(current);
+    });
+
+    resetBtn.addEventListener('click', ()=>{
+      current = [...housesBase];
+      searchInput.value = '';
+      renderList(current);
+    });
+
+    searchInput.addEventListener('input', (e)=>{
+      const q = e.target.value;
+      current = filterBy(q);
+      renderList(current);
+    });
+
+    // Initial render
+    renderList(current);
+
+    // Accessibility: enable keyboard "s" to focus search, "r" to shuffle
+    document.addEventListener('keydown', (e) => {
+      if(e.key === 's' || e.key === 'S'){ searchInput.focus(); }
+      if(e.key === 'r' || e.key === 'R'){ shuffleBtn.click(); }
+    });
+  </script>
+</body>
+</html>
